@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello!{% endblock %}
+
+{% block body %}
+    <div class="preloader flex-column justify-content-center align-items-center">
+        <img class="animation__shake" src="{{ asset('Images/IconeEncouleur.png') }}" alt="AdminLTELogo" height="200" width="200">
+      </div>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "{{ path('app_home_page') }}";
+    }, 200);
+</script>
+{% endblock %}

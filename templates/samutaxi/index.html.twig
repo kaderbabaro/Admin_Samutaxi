@@ -1,0 +1,129 @@
+{% include 'base.html.twig' %}
+
+{% block title %}Samutaxi{% endblock %}
+
+{% block stylesheet %}
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav ul {
+    
+    list-style: none;
+    padding: 0;
+ 
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 10px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+}
+
+main {
+    padding: 20px;
+}
+
+section#about {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+    color: #333;
+}
+
+ul {
+    list-style: disc inside;
+    margin: 20px 0;
+}
+
+
+</style>
+{% endblock %}
+
+
+{% block body %}
+  
+    <body>
+        
+  <body class="sidebar-mini sidebar-closed sidebar-collapse" style="height: auto;">
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper" style="min-height: 2080.4px;">
+     <!-- Content Header (Page header) -->
+     <section class="content-header">
+       <div class="container-fluid">
+         <div class="row mb-2">
+           <div class="col-sm-6">
+             <h1>Qu'est ce que SamuTaxi ?</h1>
+           </div>
+           <div class="col-sm-6">
+             <ol class="breadcrumb float-sm-right">
+               <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+               <li class="breadcrumb-item active">SamuTaxi</li>
+             </ol>
+           </div>
+         </div>
+       </div><!-- /.container-fluid -->
+     </section>
+        <header>
+            <h1>Bienvenue sur SamuTaxi</h1>
+        </header>
+        
+        <main>
+            <section id="about">
+                <h2>À propos de SamuTaxi</h2>
+                <p>SamuTaxi est une application innovante conçue pour révolutionner la réservation de taxis à Niamey. En combinant technologie avancée et connaissance des besoins locaux, SamuTaxi offre une solution de transport pratique, sûre et efficace pour les habitants et les visiteurs de la ville.</p>
+                
+                <h3>Fonctionnalités principales</h3>
+                <ul>
+                    <li><strong>Réservation facile et rapide :</strong> Commandez un taxi en quelques clics, sans avoir à attendre longtemps.</li>
+                    <li><strong>Suivi en temps réel :</strong> Suivez l'arrivée de votre taxi en temps réel grâce au GPS intégré.</li>
+                    <li><strong>Options de paiement variées :</strong> Payez votre course en espèces, par carte bancaire ou via des services de paiement mobile.</li>
+                    <li><strong>Historique des courses :</strong> Consultez votre historique de courses pour suivre vos déplacements et dépenses.</li>
+                    <li><strong>Assistance 24/7 :</strong> Service client disponible à tout moment pour répondre à vos questions et préoccupations.</li>
+                </ul>
+    
+                <h3>Pourquoi choisir SamuTaxi ?</h3>
+                <p>SamuTaxi est spécialement conçu pour répondre aux besoins des habitants de Niamey. Avec une interface conviviale et des fonctionnalités adaptées aux normes locales, SamuTaxi offre une expérience de transport pratique et sécurisée. Que vous soyez résident ou visiteur, SamuTaxi est la solution idéale pour tous vos déplacements en ville.</p>
+                <ul>
+                    <li><strong>Adapté aux besoins locaux :</strong> Conçu en tenant compte des spécificités de Niamey et des préférences de ses habitants.</li>
+                    <li><strong>Sécurité avant tout :</strong> Des mesures de sécurité rigoureuses pour protéger les utilisateurs et leurs données personnelles.</li>
+                    <li><strong>Efficacité et fiabilité :</strong> Un réseau de chauffeurs professionnels et vérifiés pour assurer un service de qualité.</li>
+                </ul>
+    
+                <h3>Rejoignez-nous</h3>
+                <p>Que vous soyez un chauffeur de taxi souhaitant rejoindre notre réseau ou un utilisateur cherchant une solution de transport fiable, SamuTaxi est fait pour vous. Téléchargez notre application dès aujourd'hui et découvrez une nouvelle façon de vous déplacer à Niamey.</p>
+                <p>Pour les chauffeurs, SamuTaxi offre une plateforme pour augmenter leurs revenus en accédant à un plus grand nombre de clients potentiels. Pour les utilisateurs, l'application garantit des trajets sûrs, rapides et confortables, adaptés à leurs besoins quotidiens.</p>
+    
+                <h3>Comment ça marche ?</h3>
+                <ol>
+                    <li><strong>Inscription :</strong> Créez votre compte en quelques minutes en fournissant vos informations de base.</li>
+                    <li><strong>Réservation :</strong> Choisissez votre point de départ et votre destination, et commandez un taxi instantanément ou réservez à l'avance.</li>
+                    <li><strong>Suivi :</strong> Suivez l'arrivée de votre taxi en temps réel et recevez des notifications sur l'état de votre réservation.</li>
+                    <li><strong>Paiement :</strong> Payez facilement via l'option de paiement de votre choix une fois la course terminée.</li>
+                </ol>
+            </section>
+        </main>
+    </body>
+    </html>
+    
+{% endblock %}

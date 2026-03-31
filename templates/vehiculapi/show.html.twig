@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vehicule{% endblock %}
+
+{% block body %}
+    <h1>Vehicule</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ vehicule.id }}</td>
+            </tr>
+            <tr>
+                <th>Matricule</th>
+                <td>{{ vehicule.Matricule }}</td>
+            </tr>
+            <tr>
+                <th>ModeleMarque</th>
+                <td>{{ vehicule.ModeleMarque }}</td>
+            </tr>
+            <tr>
+                <th>Capacité</th>
+                <td>{{ vehicule.Capacité }}</td>
+            </tr>
+            <tr>
+                <th>Couleur</th>
+                <td>{{ vehicule.Couleur }}</td>
+            </tr>
+            <tr>
+                <th>NumeroChassis</th>
+                <td>{{ vehicule.NumeroChassis }}</td>
+            </tr>
+            <tr>
+                <th>Etat</th>
+                <td>{{ vehicule.Etat }}</td>
+            </tr>
+            <tr>
+                <th>Assurance</th>
+                <td>{{ vehicule.Assurance }}</td>
+            </tr>
+            <tr>
+                <th>NumeroPortiere</th>
+                <td>{{ vehicule.NumeroPortiere }}</td>
+            </tr>
+            <tr>
+                <th>Permisdeconduire</th>
+                <td>{{ vehicule.permisdeconduire }}</td>
+            </tr>
+            <tr>
+                <th>Permisdetaxi</th>
+                <td>{{ vehicule.permisdetaxi }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_vehiculapi_index') }}">back to list</a>
+
+    <a href="{{ path('app_vehiculapi_edit', {'id': vehicule.id}) }}">edit</a>
+
+    {{ include('vehiculapi/_delete_form.html.twig') }}
+{% endblock %}

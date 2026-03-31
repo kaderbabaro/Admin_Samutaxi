@@ -1,0 +1,198 @@
+{% include 'base.html.twig' %}
+
+    {% block head %}
+        <style>
+            .custom-background-color {
+                background-color: #f7fbff; /* Couleur de fond personnalisée */
+            }
+        </style>
+    {% endblock %}
+    
+    {% block title %}
+        <title>Ajouter un utilisateur</title>
+    {% endblock %}
+    
+    {% block body %}
+         <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper" style="width: auto;">
+            <!-- Content Header (Page header) -->
+            <section class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1>Utilisateurs</h1>
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                                <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                                <li class="breadcrumb-item active">Ajouter un utilisateur</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div><!-- /.container-fluid -->
+            </section>
+            <!-- general form elements -->
+            <div class="card card-primary" style="width: 1000px;margin-left: 100px; background-color: f7fbff;">
+                <div class="card-header text-center">
+                    <h3 class="card-title">Formulaire d'ajout</h3>
+                </div>
+                <!-- /.card-header -->
+                <!-- form start -->
+                <div  class="card-body">
+                <div class="row">
+               <div class="col-md-6">
+                
+                        {{ form_start(form) }}
+                        <div class="col-md-10 ">
+
+                        
+                        {{ form_row(form.photoprofil,
+                        {
+
+                        'label': 'Photo de profil',
+                        'attr' : {
+                             'placeholder': 'Ajouter une photo de profil du compte',
+                             'class' : 'form-control',
+                            
+                             }
+                    }) }}
+                    {{ form_row(form.typedecompte,{
+                        'label': 'Type de compte',
+                        'attr' : {
+                             'placeholder': 'Quel est le type du compte?',
+                             'class' : 'form-control'
+                             }
+                    }) }}
+                    
+                        {{ form_row(form.Statut,{
+                            'label': 'Statut',
+                            'attr' : {
+                                 'placeholder': 'Statut du compte',
+                                 'class' : 'form-control',
+                                 'Choice_label': 'name'
+
+                                 }
+                        }) }}
+                        {{ form_row(form.DateCreation,{
+                            'label': 'Date de creation',
+                            'attr' : {
+                                 'placeholder': 'Date de creation du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        {{ form_row(form.Mail,{
+                            
+
+                        'label': 'Mail',
+                            'attr' : {
+                                 'placeholder': 'Mail du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        {{ form_row(form.MotdePasse,{
+                            
+
+                        'label': 'Mot de passe',
+                            'attr' : {
+                                 'placeholder': 'Mot de passe du compte',
+                                 'class' : 'form-control',
+                                 
+                                 }
+                        }) }}
+                        {{ form_row(form.Nom,{
+                            
+
+                        'label': 'Nom',
+                            'attr' : {
+                                 'placeholder': 'Nom du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        </div>
+                        <div class="col-md-10 ">
+                        {{ form_row(form.Prenom,{
+                            'label': 'Prénom',
+                            'attr' : {
+                                 'placeholder': 'Le prénom du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        {{ form_row(form.Genre,{
+                            'label': 'Genre',
+                            'attr' : {
+                                 'placeholder': 'Quel est le genre du compte?',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        {{ form_row(form.Identifiant,{
+                            'label': 'Identifiant',
+                            'attr' : {
+                                 'placeholder': 'Nom d\'utilisateur du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        {{ form_row(form.Telephone,{
+                            'label': 'Téléphone',
+                            'attr' : {
+                                 'placeholder': 'Numero de téléphone du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }}
+                        {{ form_row(form.DatedeNaissance,{
+                            'label': 'Date de naissance',
+                            'attr' : {
+                                 'placeholder': 'Date de naissance du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }} 
+                       
+
+                        {# {{ form_row(form.administrateur,{
+                            'label': 'Administrateur',
+                            'attr' : {
+                                 'placeholder': 'Administrateur en charge du compte',
+                                 'class' : 'form-control'
+                                 }
+                        }) }} #}
+                        </div> <br>
+
+                        <button type="submit" class="btn btn-success">Ajouter un utilisateur</button>
+                        {{ form_end(form) }}
+                       
+                    
+                    
+            </div>
+            <div class="col-md-6 text-center">
+             <div>
+                    <img src="{{ asset('/dist/Icons/GifAjout.gif') }}" height="400px" width="400px">
+                </div>
+                <div>
+                    <img src="{{ asset('/dist/Icons/Compte.png') }}" height="400px" width="400px">
+                </div>
+            </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+        </div>
+
+
+    {% endblock %}
+    {% block javascripts %}
+        <!-- jQuery -->
+<script src="{{asset('/plugins/jquery/jquery.min.js')}}"></script>
+<!-- Bootstrap 4 -->
+<script src="{{asset('/plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+<!-- bs-custom-file-input -->
+<script src="{{asset('/plugins/bs-custom-file-input/bs-custom-file-input.min.js')}}"></script>
+<!-- AdminLTE App -->
+<script src="{{asset('/dist/js/adminlte.min.js')}}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{{asset('/dist/js/demo.js')}}"></script>
+<!-- Page specific script -->
+<script>
+$(function () {
+  bsCustomFileInput.init();
+});
+</script>
+        {% endblock %}
+    

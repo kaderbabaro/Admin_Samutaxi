@@ -1,0 +1,35 @@
+{% include 'base.html.twig' %}
+
+{% block title %} Nombre de Clients{% endblock %}
+
+{% block body %}
+    <div class="content-wrapper" style="min-height: 2080.4px; margin-left: 280px;background-color: white;">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                        <li class="breadcrumb-item active">Nombre de clients</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <h1>Nombre de Clients</h1>
+    <p>Nombre de clients : {{ nombre_clients }}</p>
+
+    <h2>Liste des Clients</h2>
+    <ul>
+        {% for client in clients %}
+            <li>
+                {{ client.nom }} {{ client.prenom }} - {{ client.mail }}
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

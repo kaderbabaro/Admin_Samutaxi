@@ -4,12 +4,22 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    photo_dir: "%kernel.project_dir%/assets/Images"
+    jwt_private_key_path: '%kernel.project_dir%/config/jwt/private.pem'
+    jwt_public_key_path: '%kernel.project_dir%/config/jwt/public.pem'
 
 services:
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+    App\Twig\AppExtension:
+        arguments: ['@security.helper']
+        tags: ['twig.extension']
+    App\Security\UserChecker:
+        tags:
+            - { name: 'security.user_checker', alias: 'app.user_checker' }
+    
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
@@ -17,7 +27,7 @@ services:
         resource: '../src/'
         exclude:
             - '../src/DependencyInjection/'
-            - '../src/Entity/'
+            # '../src/Entity/'
             - '../src/Kernel.php'
 
     # add more service definitions when explicit configuration is needed

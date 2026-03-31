@@ -1,0 +1,106 @@
+{% include 'base.html.twig' %}
+
+{% block title %} Documentation!{% endblock %}
+{% block stylesheet %}
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f4;
+                color: #333;
+            }
+            .container {
+                width: 80%;
+                margin: auto;
+                overflow: hidden;
+                padding: 20px;
+                background: #fff;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            h1, h2 {
+                color: #2c3e50;
+            }
+            p {
+                margin: 1em 0;
+            }
+            ul {
+                list-style-type: disc;
+                margin: 1em 0;
+                padding-left: 20px;
+            }
+            .video-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .video {
+                flex: 1 1 calc(50% - 40px);
+                max-width: calc(50% - 40px);
+            }
+            iframe {
+                width: 100%;
+                height: 315px;
+            }
+            .contact {
+                background: #f4f4f4;
+                padding: 10px;
+                margin-top: 20px;
+            }
+        </style>
+{% endblock %}
+{% block body %}
+
+    <body class="sidebar-mini sidebar-closed sidebar-collapse" style="height: auto;">
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper" style="min-height: 2080.4px;">
+         <!-- Content Header (Page header) -->
+         <section class="content-header">
+           <div class="container-fluid">
+             <div class="row mb-2">
+               <div class="col-sm-6">
+                 <h1>Documentation et aide</h1>
+               </div>
+               <div class="col-sm-6">
+                 <ol class="breadcrumb float-sm-right">
+                   <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                   <li class="breadcrumb-item active">Documentations et aides</li>
+                 </ol>
+               </div>
+             </div>
+           </div><!-- /.container-fluid -->
+         </section>
+
+   <body>
+        <div class="container">
+            <h1>Documentation - SamuTaxi</h1>
+            <p>Bienvenue sur la page de documentation de SamuTaxi. Ici, vous trouverez des informations détaillées sur l'utilisation de notre application, ainsi que des ressources supplémentaires pour vous aider à tirer le meilleur parti de nos services.</p>
+    
+            <h2>Vidéos d'Utilisation</h2>
+            <p>Nous avons créé une série de vidéos pour vous guider à travers les différentes fonctionnalités de l'application SamuTaxi. Vous pouvez les consulter sur notre chaîne YouTube :</p>
+            <div class="video-container">
+                <div class="video">
+                    <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video">
+                    <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <!-- Ajoutez d'autres vidéos en suivant le même format -->
+            </div>
+            <p>Pour voir toutes nos vidéos, visitez notre chaîne YouTube : <a href="https://www.youtube.com/channel/UCxyQyWJQ_2UvDtVj9uq2aMw" target="_blank">SamuTaxi sur YouTube</a>.</p>
+    
+            <h2>Futur Chatbot</h2>
+            <p>Nous travaillons actuellement sur un chatbot pour offrir une assistance instantanée à nos utilisateurs. Ce chatbot sera bientôt disponible pour répondre à vos questions et vous guider dans l'utilisation de l'application SamuTaxi.</p>
+    
+            <div class="contact">
+                <h2>Contactez-Nous</h2>
+                <p>Pour toute question ou assistance supplémentaire, n'hésitez pas à nous contacter. Nous sommes là pour vous aider 24/7 pour toute maintenance sur le systéme. Numéros: 99350888/91050989 </p>
+            </div>
+    
+            <p>Merci d'utiliser SamuTaxi. Nous espérons que ces ressources vous seront utiles et que vous apprécierez notre service.</p>
+        </div>
+    </body>
+    </html>
+    
+{% endblock %}

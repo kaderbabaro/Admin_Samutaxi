@@ -1,0 +1,53 @@
+{% include 'base.html.twig' %}
+
+{% block title %}<title>Détails de l'Abonnement</title>{% endblock %}
+
+{% block body %}
+<div class="content-wrapper" style="min-height: 2080.4px;">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Détails de l'Abonnement</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                        <li class="breadcrumb-item active">Détails</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mx-auto mt-4" style="max-width: 600px;">
+                        <div class="card-body text-center">
+                            <p class="text-muted"><strong>Détails de l'abonnement</strong></p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>ID:</strong> {{ detailAbonnement.id }}</li>
+                            <li class="list-group-item"><strong>Client:</strong> {{ detailAbonnement.client.user.nom }} {{ detailAbonnement.client.user.prenom }}</li>
+                            <li class="list-group-item"><strong>Chauffeur:</strong> {{ detailAbonnement.chauffeur.nom }}</li>
+                            <li class="list-group-item"><strong>État:</strong> {{ detailAbonnement.etat }}</li>
+                            <li class="list-group-item"><strong>Lieu de Départ:</strong> {{ detailAbonnement.lieuDepart }}</li>
+                            <li class="list-group-item"><strong>Lieu de Destination:</strong> {{ detailAbonnement.lieuDestination }}</li>
+                            <li class="list-group-item"><strong>Date de Départ:</strong> {{ detailAbonnement.dateDepart|date('d/m/Y H:i') }}</li>
+                            <li class="list-group-item"><strong>Date de Réservation:</strong> {{ detailAbonnement.dateReservation|date('d/m/Y H:i') }}</li>
+                            <li class="list-group-item"><strong>Prix de l'Abonnement:</strong> {{ detailAbonnement.prixAbonnement }} €</li>
+                        </ul>
+                        <div class="card-body text-center">
+                            <a href="{{ path('app_abonnement') }}" class="btn btn-primary">Retour à la liste</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

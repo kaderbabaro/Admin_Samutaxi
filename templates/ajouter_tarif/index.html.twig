@@ -1,0 +1,80 @@
+{% include 'base.html.twig' %}
+    {% block head %}
+    <style>
+        .custom-background-color {
+            background-color: whitesmoke; /* Couleur de fond personnalisée */
+        }
+    </style>
+    {% endblock %}
+    
+    {% block title %}<title>Ajouter un tarif</title>{% endblock %}
+    
+    {% block body %}
+    <div class="content-wrapper" style="width: auto; background-color: white">
+        <!-- Content Header (Page header) -->
+        <div class="col-md-6 text-center">
+            <img src="{{ asset('/dist/Icons/GifAjout.gif') }}" claheight="100px" width="100px" style="margin-right: 500px; margin-top: 10px;">
+        </div> <!-- /.card-body --> 
+        <section class="content-header" style="margin-top: -20px;">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1 style="margin-top: -20px; margin-left: 20px;">Tarifs</h1>
+                    </div>       
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                            <li class="breadcrumb-item active">Ajouter un tarif</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        <div class="card card-primary" style="width: 500px; margin-left: 350px; margin-top: -30px">
+            <div class="card-header text-center">
+                <h3 class="card-title">Formulaire d'ajout</h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <div class="card-body custom-background-color" >
+                <div class="row">
+                    <div class="col-md-12">
+                        
+                        <form action="{{ path('app_ajouter_tarif') }}" method="post">
+                            <div class="form-group">
+                                <label for="typeTarif">Type de tarif</label>
+                                <select class="form-control" id="typeTarif" name="tariftype" required>
+                                    <option value="non_partagé">Taxi non partagé</option>
+                                    <option value="partagé">Taxi partagé</option>
+                                    <!-- Ajoutez d'autres options selon vos besoins -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="distance">Distance (en km)</label>
+                                <input type="number" class="form-control" id="distance" placeholder="Entrez la distance pour le prix saisie" name="distancetarif" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prixParDistance">Prix par kilomètre (en FCFA)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="prixParDistance" placeholder="Entrez le prix par kilomètre" name="prixtarif" required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">FCFA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea class="form-control" id="description" rows="3" placeholder="Entrez une description" name="descriptiontarif" required></textarea>
+                            </div>
+                            <!-- Ajoutez d'autres champs selon vos besoins -->
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+    </div>
+    {% endblock %}
+    

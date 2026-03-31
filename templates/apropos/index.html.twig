@@ -1,0 +1,98 @@
+{% include 'base.html.twig' %}
+
+{% block title %}A propos{% endblock %}
+{% block stylesheet %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        p {
+            margin: 1em 0;
+        }
+        ul {
+            list-style-type: disc;
+            margin: 1em 0;
+            padding-left: 20px;
+        }
+        .contact {
+            background: #f4f4f4;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>{% endblock %}
+
+{% block body %}
+    <body>
+        
+  <body class="sidebar-mini sidebar-closed sidebar-collapse" style="height: auto;">
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper" style="min-height: 2080.4px;">
+     <!-- Content Header (Page header) -->
+     <section class="content-header">
+       <div class="container-fluid">
+         <div class="row mb-2">
+           <div class="col-sm-6">
+             <h1>A propos</h1>
+           </div>
+           <div class="col-sm-6">
+             <ol class="breadcrumb float-sm-right">
+               <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+               <li class="breadcrumb-item active">A propos de L'application</li>
+             </ol>
+           </div>
+         </div>
+       </div><!-- /.container-fluid -->
+     </section>
+        <div class="container">
+            <h1>À propos de SamuTaxi</h1>
+            <p>Bienvenue sur l'interface backend de SamuTaxi, l'application révolutionnaire de commande de taxis dédiée à la ville de Niamey. Notre mission est de transformer le paysage des transports urbains en offrant une solution pratique, sécurisée et efficace pour les habitants et les visiteurs de Niamey.</p>
+    
+            <h2>Notre Vision</h2>
+            <p>Chez SamuTaxi, nous croyons en l'innovation comme moteur de progrès. Notre vision est de créer un environnement de transport urbain où chaque déplacement est simplifié grâce à la technologie, tout en respectant les normes locales et en s'adaptant à la culture et aux habitudes de la population de Niamey.</p>
+    
+            <h2>Fonctionnalités Clés</h2>
+            <ul>
+                <li><strong>Réservation Facile :</strong> Une interface utilisateur intuitive permettant aux clients de réserver un taxi en quelques clics.</li>
+                <li><strong>Suivi en Temps Réel :</strong> Les utilisateurs peuvent suivre l'arrivée de leur taxi et leur trajet en temps réel grâce à notre intégration GPS.</li>
+                <li><strong>Options de Paiement Diversifiées :</strong> Nous proposons plusieurs options de paiement, y compris les paiements en ligne pour plus de commodité.</li>
+                <li><strong>Sécurité et Confiance :</strong> Tous nos chauffeurs sont vérifiés et nos véhicules sont entretenus régulièrement pour garantir un service sûr et fiable.</li>
+                <li><strong>Notifications en Temps Réel :</strong> Les utilisateurs reçoivent des notifications sur l'état de leur réservation et des rappels importants.</li>
+            </ul>
+    
+            <h2>Pourquoi SamuTaxi?</h2>
+            <ul>
+                <li><strong>Adaptation Locale :</strong> Conçue spécialement pour Niamey, notre application prend en compte les particularités de la ville et les besoins spécifiques de ses habitants.</li>
+                <li><strong>Innovation Technologique :</strong> Utilisant les dernières technologies, SamuTaxi offre une expérience utilisateur fluide et sans tracas.</li>
+                <li><strong>Engagement envers la Qualité :</strong> Nous nous engageons à offrir un service de qualité supérieure, avec une attention particulière portée à la satisfaction de nos utilisateurs.</li>
+            </ul>
+    
+            <h2>Sécurité et Confidentialité</h2>
+            <p>La sécurité de nos utilisateurs est notre priorité absolue. Nous avons mis en place des mesures de sécurité robustes pour protéger les données personnelles et financières de nos utilisateurs. Notre application est conforme aux réglementations locales en matière de protection des données.</p>
+    
+            <div class="contact">
+                <h2>Contactez-Nous</h2>
+                <p>Nous sommes toujours à l'écoute de nos utilisateurs. Pour toute question, suggestion ou assistance, n'hésitez pas à nous contacter via notre support client disponible 24/7.</p>
+            </div>
+    
+            <p>Merci d'avoir choisi SamuTaxi. Nous nous réjouissons de vous offrir le meilleur service de taxi à Niamey.</p>
+        </div>
+    </body>
+    </html>
+    
+{% endblock %}

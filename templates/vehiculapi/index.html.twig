@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vehicule index{% endblock %}
+
+{% block body %}
+    <h1>Vehicule index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Matricule</th>
+                <th>ModeleMarque</th>
+                <th>Capacité</th>
+                <th>Couleur</th>
+                <th>NumeroChassis</th>
+                <th>Etat</th>
+                <th>Assurance</th>
+                <th>NumeroPortiere</th>
+                <th>Permisdeconduire</th>
+                <th>Permisdetaxi</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for vehicule in vehicules %}
+            <tr>
+                <td>{{ vehicule.id }}</td>
+                <td>{{ vehicule.Matricule }}</td>
+                <td>{{ vehicule.ModeleMarque }}</td>
+                <td>{{ vehicule.Capacité }}</td>
+                <td>{{ vehicule.Couleur }}</td>
+                <td>{{ vehicule.NumeroChassis }}</td>
+                <td>{{ vehicule.Etat }}</td>
+                <td>{{ vehicule.Assurance }}</td>
+                <td>{{ vehicule.NumeroPortiere }}</td>
+                <td>{{ vehicule.permisdeconduire }}</td>
+                <td>{{ vehicule.permisdetaxi }}</td>
+                <td>
+                    <a href="{{ path('app_vehiculapi_show', {'id': vehicule.id}) }}">show</a>
+                    <a href="{{ path('app_vehiculapi_edit', {'id': vehicule.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="12">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_vehiculapi_new') }}">Create new</a>
+{% endblock %}

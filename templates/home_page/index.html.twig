@@ -1,0 +1,259 @@
+
+{% include "base.html.twig" %}
+
+
+<title>{% block title %}Accueil{% endblock %}</title>
+
+{% block body %}
+  {% if get_user().Statut == "3"%}
+    <h5 style="margin-left: 700px;margin-top: 300px;"> Vous êtes bloqué</h5>
+    <li class="nav-item">
+      <a href="{{ path('app_logout') }}" class="nav-link" style="margin-left: 700px;margin-top: 300px;">
+          Déconnexion
+      </a>
+  {% else %} 
+   
+  <div class="sidebar">
+                        {# <div class="card mx-auto mt-4" style="max-width: 600px;">
+                          <div class="card-body text-center">
+                            {% if profilphotoname.photoprofil %}
+                                <img src="{{ asset('Images/' ~ profilphotoname.photoprofil) }}" alt="Photo de profil" class="profile-img rounded-circle img-thumbnail">
+                            {% else %}
+                                <img src="{{ asset('Images/default-avatar.png') }}" alt="Photo de profil par défaut" class="profile-img rounded-circle img-thumbnail">
+                            {% endif %}
+                            <h2 class="mt-3">{{ profilphotoname.prenom }} {{ profils.nom }}</h2>
+                            <p class="text-muted">{{ profilphotoname.mail }}</p>
+                        </div> #}
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header (Page header) -->
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <!-- /.col -->
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li>
+                <a href="{{ path('app_logout') }}" class="nav-link" style="margin-right: 100px;margin-top: -10px">
+                  Déconnexion
+                </a>
+                </li>
+                <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                <li class="breadcrumb-item active">Tableau de bord principale</li>
+              </ol>
+            </div><!-- /.col -->
+          </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+      </div>
+      <!-- /.content-header -->
+  
+      <!-- Main content -->
+      <section class="content">
+        <div class="container-fluid">
+          <!-- Small boxes (Stat box) -->
+          <div class="row">
+            <div class="col-lg-3 col-6">
+              <!-- small box -->
+              <div class="small-box bg-info">
+                <div class="inner">
+                  <h4>Tarifs</h4>
+                  <p>Liste des tarifs</p>
+                </div>
+                <div class="icon">
+                  <img src="{{ asset('/dist/Icons/tarif.png') }}" height="80px" width="80px">
+                </div>
+                <a href="{{ path('app_liste_tarif') }}" class="small-box-footer">Voir la liste <i class="fas fa-arrow-circle-right"></i></a>
+              </div>
+            </div>
+            <!-- ./col -->
+            <div class="col-lg-3 col-6">
+              <!-- small box -->
+              <div class="small-box bg-success">
+                <div class="inner">
+                  <h4>utilisateurs</h4>
+  
+                  <p>Comptes clients et chauffeurs</p>
+                </div>
+                <div class="icon">
+                  <img src="{{ asset('/dist/Icons/Compte.png') }}" height="80px" width="80px">
+                </div>
+                <a href="{{ path('app_liste_compte_user') }}" class="small-box-footer">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+              </div>
+            </div>
+            <!-- ./col -->
+            <div class="col-lg-3 col-6">
+              <!-- small box -->
+              <div class="small-box bg-warning">
+                <div class="inner">
+                  <h4>Administrateurs</h4>
+  
+                  <p>Administrateurs inscrits</p>
+                </div>
+                <div class="icon">
+                  <img src="{{ asset('/dist/Icons/Admin.png') }}" height="80px" width="80px">
+                </div>
+                <a href="{{ path('app_liste_admin') }}" class="small-box-footer">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+              </div>
+            </div>
+            <!-- ./col -->
+            <div class="col-lg-3 col-6">
+              <!-- small box -->
+              <div class="small-box bg-danger">
+                <div class="inner">
+                  <h4>Courses</h4>
+  
+                  <p>Consulter les courses</p>
+                </div>
+                <div>
+                  <img src="{{ asset('/Images/courses.png') }}" height="80px" width="80px">
+                </div>
+                <a href="{{ path('app_liste_course') }}" class="small-box-footer">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+              </div>
+            </div>
+            <!-- ./col -->
+          </div>
+          <!-- /.row -->
+          <!-- Main row -->
+          <div class="row">
+            <!-- Left col -->
+            <section class="col-lg-7 connectedSortable">
+              <!-- Custom tabs (Charts with tabs)-->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">
+                    <i class="fas fa-chart-pie mr-1"></i>
+                    Comptes
+                  </h3>
+                </div><!-- /.card-header -->
+                <div class="card-body">
+                  <div class="tab-content p-0">
+                    <div class="card-body table-responsive p-0">
+                      <table class="table table-hover text-nowrap">
+                        <thead>
+                          <tr>
+                            <th>Nom</th>
+                            <th>Prenom</th>
+                            <th>Type</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for user in users[:5] %}
+                          <tr>
+                            <td>{{user.Nom}}</td>
+                            <td>{{user.Prenom}}</td>
+                            <td>{{user.typedecompte}}
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                    <!-- Morris chart - Sales -->
+                    <div class="chart tab-pane active" id="revenue-chart"
+                         style="position: relative; height: 10px;">
+                        <canvas id="revenue-chart-canvas" height="300" style="height: 300px;"></canvas>
+                     </div>   
+                    <div class="chart tab-pane" id="sales-chart" style="position: relative; height: 300px;">
+                      <canvas id="sales-chart-canvas" height="300" style="height: 300px;"></canvas>
+                    </div>
+                  </div>
+                </div><!-- /.card-body -->
+              </div>
+              <!-- /.card -->
+
+              <!-- TO DO List -->
+              <div class="card">
+  <div class="card-header">
+    <h3 class="card-title">
+      <i class="ion ion-clipboard mr-1"></i>
+      Liste des choses à faire
+    </h3>
+  </div>
+  <!-- /.card-header -->
+  <div class="card-body">
+    <ul class="todo-list" data-widget="todo-list" id="todo-list">
+      {% for commentaires in commentaire %}
+      <li id="todo-item-{{ commentaires.id }}"> 
+        <!-- drag handle -->
+        <span class="handle">
+          <i class="fas fa-ellipsis-v"></i>
+          <i class="fas fa-ellipsis-v"></i>
+        </span>
+        <!-- checkbox -->
+        <div class="icheck-primary d-inline ml-2">
+          <input type="checkbox" value="" name="todo{{ commentaires.id }}" id="todoCheck{{ commentaires.id }}">
+          <label for="todoCheck{{ commentaires.id }}"></label>
+        </div>
+        <!-- todo text -->
+        <span class="text">{{ commentaires.commentaire }}</span>
+        <!-- Emphasis label -->
+        <small class="badge badge-danger"><i class="far fa-clock"></i>{{ commentaires.temps }}</small>
+        <!-- General tools such as delete-->
+        <div class="tools">
+          <i class="fas fa-trash delete-icon" data-id="{{ commentaires.id }}"></i>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <div id="new-comment-input" style="display:none;">
+      <input type="text" id="new-comment" placeholder="Écrire un nouveau commentaire..." class="form-control">
+      <input type="text" id="new-time" placeholder="Temps nécessaire..." class="form-control mt-2">
+      <button id="add-comment-btn" class="btn btn-primary mt-2">Ajouter</button>
+    </div>
+  </div>
+  <!-- /.card-body -->
+  <div class="card-footer clearfix">
+    <button id="show-input-btn" class="btn btn-primary float-right"><i class="fas fa-plus"></i> Ajouter</button>
+  </div>
+</div>
+              <!-- /.card -->
+            </section>
+            <!-- /.Left col -->
+            <!-- right col (We are only adding the ID to make the widgets sortable)-->
+            <section class="col-lg-5 connectedSortable">
+              <div class="card bg-gradient-primary">
+                  <div class="card-header border-0">
+                      <h3 class="card-title">
+                          <i class="fas fa-map-marker-alt mr-1"></i>
+                          la Map
+                      </h3>
+                      <!-- card tools -->
+                      <div class="card-tools">
+                          <button type="button" class="btn btn-primary btn-sm" data-card-widget="collapse" title="Collapse">
+                              <i class="fas fa-minus"></i>
+                          </button>
+                      </div>
+                      <!-- /.card-tools -->
+                  </div>
+                  <!-- /.card-header -->
+                  <!-- Utiliser simplement l'iframe Google Maps -->
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124139.89996336571!2d2.0366306420473355!3d13.512755387696487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x11d0756cc0ddfc65%3A0x81ce4bafda77b74e!2sNiamey!5e0!3m2!1sfr!2sne!4v1714226588131!5m2!1sfr!2sne" width="100%" height="303" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  <!-- /.card-body -->
+              </div>
+              <!-- /.card -->
+          </section>
+          <!-- right col -->
+      </div>
+      <!-- /.row (main row) -->
+  </div><!-- /.container-fluid -->
+</section>
+      <!-- /.content -->
+    </div>
+    <!-- /.content-wrapper -->
+    <!-- Control Sidebar -->
+    <aside class="control-sidebar control-sidebar-dark">
+      <!-- Control sidebar content goes here -->
+    </aside>
+    <!-- /.control-sidebar -->
+  </div>
+  <!-- ./wrapper -->
+  <footer class="main-footer">
+                <strong>Copyright &copy; 2023-2024 <a href="https://adminlte.io">Kader-Babaro</a>.</strong>
+                Tous droits réservés.
+                <div class="float-right d-none d-sm-inline-block">
+                  <b>Version</b> 1.0
+                </div>
+              </footer>
+  <!-- jQuery -->
+  </body>   
+{% endif %}
+    {% endblock %}

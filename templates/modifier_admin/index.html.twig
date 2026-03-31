@@ -1,0 +1,102 @@
+{% include 'base.html.twig' %}
+
+{% block title %}<title> administrateur</title>{% endblock %}
+{% block body %}
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper" style="width: auto;background-color: white;">
+        <!-- Content Header (Page header) -->
+        <div class="col-md-6 text-center">
+            <img src="{{ asset('/dist/Icons/GifAdmin.gif') }}" height="50px" width="50px" style="margin-right: 500px;margin-top: -40px;">
+        </div> <!-- /.card-body --> 
+        <section class="content-header">
+          <div class="container-fluid">
+            <div class="row mb-2">
+              <div class="col-sm-6">
+                <h1 style="margin-top: -20px;">Administrateur</h1>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                  <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                  <li class="breadcrumb-item active">Modifier l'administrateur</li>
+                </ol>
+              </div>
+            </div>
+          </div><!-- /.container-fluid -->
+        </section>
+        <div class="card card-primary" style="width: 1000px;margin-left: 100px">
+            <div class="card-header">
+                <h3 class="card-title">Modifier un compte administrateur</h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <div  class="card-body custom-background-color">
+                <div class="row">
+                    <div class="col-md-6"> 
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm) }}
+        <div class="card-body text-center">
+            {% if auth.photoprofil %}
+                <img src="{{ asset('Images/' ~ auth.photoprofil) }}" alt="Photo de profil"  width="100px" height="100px">
+            {% else %}
+                <img src="{{ asset('Images/default-avatar.png') }}" alt="Photo de profil par défaut" class="profile-img rounded-circle img-thumbnail">
+            {% endif %}
+            </div>
+            {{ form_row(registrationForm.photoprofil, {
+                   'attr': {
+                       'class': 'form-control',  
+                       'placeholder': 'Photo de proil'  
+                       }
+               }) }}
+         {{ form_row(registrationForm.username, {
+                'attr': {
+                    'class': 'form-control',  
+                    'placeholder': 'Nom d\'utilisateur'  
+                    }
+            }) }}
+            {{ form_row(registrationForm.Nom, {
+                'attr': {
+                    'class': 'form-control',  
+                    'placeholder': 'Nom'  
+                    }
+            }) }}
+            
+            </div>
+            <div class="col-md-6">
+                {{ form_row(registrationForm.Prenom, {
+                    'attr': {
+                        'class': 'form-control',  
+                        'placeholder': 'Prénom'  
+                        }
+                }) }}
+               
+            {{ form_row(registrationForm.NumeroTel, {
+
+            'label': 'Numéro de téléphone',
+                'attr': {
+                    'class': 'form-control',  
+                    'placeholder': 'Numero de téléphone de l\'administrateur (ex: +227 99350888)'  
+                    }
+            }) }}
+            {{ form_row(registrationForm.mail, {
+                'attr': {
+                    'class': 'form-control',  
+                    'placeholder': 'Mail du compte'  
+                    }
+            }) }}
+            {{ form_row(registrationForm.Statut, {
+                'attr': {
+                    'class': 'form-control',  
+                    'placeholder': 'Statut du compte'  
+                    }
+            }) }}
+           <br>
+            <button type="submit" class="btn btn-success">Modifier le compte</button>
+            <a href="{{ path('app_liste_admin') }}" class="btn btn-primary">Annuler</a>
+        {{ form_end(registrationForm) }}
+        </div>
+        </div>
+        <!-- /.card -->
+    </div>
+        
+{% endblock %}

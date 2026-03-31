@@ -1,0 +1,125 @@
+{% include 'base.html.twig' %}
+
+  {% block title %}
+      <title>Retirer des administrateurs</title>
+  {% endblock %}
+  
+  {% block body %}
+  <body class="sidebar-mini sidebar-closed sidebar-collapse" style="height: auto;">
+      <!-- Content Wrapper. Contains page content -->
+      <div class="content-wrapper" style="min-height: 2080.4px;">
+          <!-- Content Header (Page header) -->
+          <section class="content-header">
+              <div class="container-fluid">
+                  <div class="row mb-2">
+                      <div class="col-sm-6">
+                          <h1>Administrateurs</h1>
+                      </div>
+                      <div class="col-sm-6">
+                          <ol class="breadcrumb float-sm-right">
+                              <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                              <li class="breadcrumb-item active">Retirer des administrateurs</li>
+                          </ol>
+                      </div>
+                  </div>
+              </div><!-- /.container-fluid -->
+          </section>
+  
+          <!-- Main content -->
+          <section class="content">
+              <div class="container-fluid">
+                  <div class="row">
+                      <div class="col-12">
+                          <div class="card">
+                              <div class="card-header">
+                                  <h3 class="card-title">Liste des comptes</h3>
+                              </div>
+                             
+                                      <div class="row">
+                                          <div class="col-sm-12">
+                                              <table id="example1" class="table table-bordered table-striped dataTable dtr-inline" aria-describedby="example1_info">
+                                                  <thead>
+                                                      <tr>
+                                                          <th>ID des comptes</th>
+                                                          <th>Noms d'utilisateurs</th>
+                                                          <th>Mails</th>
+                                                          <th>Statuts</th>
+                                                          <th>Actions</th>
+                                                      </tr>
+                                                  </thead>
+                                                  <tbody>
+                                                      {% for admins in admin %}
+                                                          {% if admins.statut %}
+                                                              <tr class="{% if admins.statut == 2 %}text-muted{% endif %}">
+                                                                  <td>{{ admins.id }}</td>
+                                                                  <td>{{ admins.username }}</td>
+                                                                  <td>{{ admins.mail }}</td>
+                                                                  <td>
+                                                                      {% if admins.statut == 1 %}
+                                                                        <h5 class="btn btn-success">
+                                                                          Actif
+                                                                          <h5>
+                                                                      {% elseif admins.statut == 2 %}
+                                                                        <h5 class="btn btn-primary">
+                                                                          Inactif
+                                                                          <h5>
+                                                                      {% else %}
+                                                                        <h5 class="btn btn-danger">
+                                                                          Bloqué
+                                                                          <h5>
+                                                                      {% endif %}
+                                                                  </td>
+                                                                  <td>
+                                                                      
+                                                                    {% if admins.username != 'Kader_Babaro' %}
+                                                                        {% if get_user().Statut != "2"%}
+                                                                      <a href="{{ path('app_delete_admin', {'id': admins.id}) }}" class="{% if admins.statut == 2 %}text-muted{% endif %}">
+                                                                          <img src="{{ asset('/dist/Icons/supprimer.png') }}" height="32px" width="32px" alt="Supprimer">
+                                                                      </a>
+                                                                      <a href="{{ path('app_modifier_admin', {'id': admins.id}) }}" class="{% if admins.statut == 2 %}text-muted{% endif %}">
+                                                                          <img src="{{ asset('/dist/Icons/modifier.png') }}" height="32px" width="32px" alt="Modifier">
+                                                                      </a>
+                                                                      <a href="{{ path('app_details_admin', {'id': admins.id}) }}" class="{% if admins.statut == 2 %}text-muted{% endif %}">
+                                                                          <img src="{{ asset('/dist/Icons/details.png') }}" height="32px" width="32px" alt="Détails">
+                                                                      </a>
+                                                                    <a href="{{ path('app_block_admin', {'id': admins.id}) }}" class="{% if admins.statut == 2 %}text-muted{% endif %}">
+                                                                        <img src="{{ asset('/Images/block.png') }}" height="32px" width="32px" alt="Bloquer">
+                                                                    </a>
+                                                                <a href="{{ path('app_deactivate_admin', {'id': admins.id}) }}" class="{% if admins.statut == 2 %}text-muted{% endif %}">
+                                                                    <img src="{{ asset('/Images/desactiver.png') }}" height="32px" width="32px" alt="Désactiver">
+                                                                </a>
+                                                                      {% endif %}
+                                                                  </td>
+                                                                    {% endif %}
+                                                              </tr>
+                                                          {% endif %}
+                                                      {% endfor %}
+                                                  </tbody>
+                                                  <tfoot></tfoot>
+                                              </table>
+                                          </div>
+                                      </div>
+                                      <div class="row">
+                                          <div class="col-sm-12 col-md-5">
+                                          </div>
+                                          
+                                      </div>
+                                  </div>
+                              </div>
+                              <!-- /.card-body -->
+                          </div>
+                          <!-- /.card -->
+                      </div>
+                      <!-- /.col -->
+                  </div>
+                  <!-- /.row -->
+              </div>
+              <!-- /.container-fluid -->
+          </section>
+          <!-- /.content -->
+      </div>
+      <!-- /.content-wrapper -->
+  </body>
+
+  {% endblock %}
+  

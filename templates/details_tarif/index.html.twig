@@ -1,0 +1,50 @@
+{% include 'base.html.twig' %}
+
+{% block title %}<title>Détails du tarif</title>{% endblock %}
+
+{% block body %}
+<div class="content-wrapper" style="min-height: 2080.4px;">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Détails du tarif</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                        <li class="breadcrumb-item active">Détails</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mx-auto mt-4" style="max-width: 600px;">
+                        <div class="card-body text-center">
+                            <!-- Image par défaut pour le tarif (si nécessaire) -->
+                            <p class="text-muted"><strong>Le Type du tarif: {{ tarif.TypeTarif }}</strong></p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>ID:</strong> {{ tarif.id }}</li>
+                            <li class="list-group-item"><strong>Type:</strong> {{ tarif.TypeTarif }}</li>
+                            <li class="list-group-item"><strong>Description:</strong> {{ tarif.description }}</li>
+                            <li class="list-group-item"><strong>Prix:</strong> {{ tarif.PrixPlage }} €</li>
+                            <li class="list-group-item"><strong>Prix:</strong> {{ tarif.Distance }} Km</li>
+                        </ul>
+                        <div class="card-body text-center">
+                            <a href="{{ path('app_liste_tarif') }}" class="btn btn-primary">Retour à la liste</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

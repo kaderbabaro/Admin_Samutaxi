@@ -1,0 +1,53 @@
+{% include 'base.html.twig' %}
+
+{% block title %}<title>Détails de la Course</title>{% endblock %}
+
+{% block body %}
+<div class="content-wrapper" style="min-height: 2080.4px;">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Détails de la Course</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                        <li class="breadcrumb-item active">Détails de la course</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mx-auto mt-4" style="max-width: 600px;">
+                        <div class="card-body text-center">
+                            <p class="text-muted"><strong>Détails de la course</strong></p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>ID:</strong> {{ detailCourse.id }}</li>
+                            <li class="list-group-item"><strong>Client:</strong> {{ detailCourse.client.user.nom }} {{ detailCourse.client.user.prenom }}</li>
+                            <li class="list-group-item"><strong>Chauffeur:</strong> {{ detailCourse.chauffeur.nom }} {{ detailCourse.chauffeur.user.prenom }}</li>
+                            <li class="list-group-item"><strong>Durée:</strong> {{ detailCourse.durée }}</li>
+                            <li class="list-group-item"><strong>Prix:</strong> {{ detailCourse.prixCourse }} €</li>
+                            <li class="list-group-item"><strong>Distance:</strong> {{ detailCourse.distance }} Km</li>
+                            <li class="list-group-item"><strong>Lieu de Prise:</strong> {{ detailCourse.lieuPriseCourse }}</li>
+                            <li class="list-group-item"><strong>Destination:</strong> {{ detailCourse.destinationCourse }}</li>
+                            <li class="list-group-item"><strong>Statut:</strong> {{ detailCourse.statut }}</li>
+                        </ul>
+                        <div class="card-body text-center">
+                            <a href="{{ path('app_liste_course') }}" class="btn btn-primary">Retour à la liste</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

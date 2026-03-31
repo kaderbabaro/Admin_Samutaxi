@@ -1,0 +1,68 @@
+{% include 'base.html.twig' %}
+
+<title>{% block title %}Modifier un tarif{% endblock %}</title>
+
+{% block body %}
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <!-- /.col -->
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="{{ path('app_home_page') }}">Accueil</a></li>
+                            <li class="breadcrumb-item active">Modifier un tarif</li>
+                        </ol>
+                    </div><!-- /.col -->
+                </div><!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </div>
+        <!-- /.content-header -->
+
+        <!-- general form elements -->
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">Modifier un tarif</h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <div class="card-body">
+    <form action="{{ path('app_modifier_tarif', {'id': tarifs.id}) }}" method="post">
+    <div class="form-group">
+        <input type="hidden" name="tarifId" value="{{ tarifs.id }}">
+                    <div class="form-group">
+                        <label for="typeTarif">Type de tarif</label>
+                        <select class="form-control" id="typeTarif" name="tariftype">
+                            <option value="{{ tarifs.TypeTarif }}">Type initial: {{ tarifs.TypeTarif }}</option>
+                            <option value="Non-partagé">Taxi non partagé</option>
+                            <option value="Partagé">Taxi partagé</option>
+                            <!-- Ajoutez d'autres options selon vos besoins -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="distance">Distance (en km)</label>
+                        <input type="number" class="form-control" id="distance" placeholder="Entrez la distance" value="{{ tarifs.Distance }}" name="distancetarif"> 
+                    </div>
+                    <div class="form-group">
+                        <label for="prixParDistance">Prix par kilomètre (en FCFA)</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="prixParDistance" placeholder="Entrez le prix par kilomètre" value="{{ tarifs.PrixPlage }}" name="prixtarif">
+                            <div class="input-group-append">
+                                <span class="input-group-text">FCFA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea class="form-control" id="description" rows="3" placeholder="Entrez une description" name="descriptiontarif">{{ tarifs.description }}</textarea>
+                    </div>
+                    <!-- Ajoutez d'autres champs selon vos besoins -->
+                    <button type="submit" class="btn btn-primary">Modifier</button>
+                </form>
+            </div>
+            <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+    </div>
+{% endblock %}
